@@ -1,54 +1,60 @@
 # TRACE
 
-**Find what quietly drains you.**  
-A privacy-first, local-AI subscription and stealth price-hike detector wrapped in a minimalist liquid-glass interface.
+**Find what quietly drains you.**
 
-TRACE processes your bank and credit card CSV statements strictly in memory (RAM) and uses a local LLM via LM Studio—meaning your sensitive financial records never leave your MacBook.
+A privacy-first, 100% offline browser app that uncovers recurring subscriptions and stealth price hikes from your bank and credit card CSV statements. No bank logins, no backend server, no external CDNs, and no local LLM setup—just open `index.html` and drop your statements.
+
+---
+
+### Preview
+
+![TRACE Dashboard with Expandable Charge History](assets/dashboard-preview.png)
+
+![TRACE Category-Aware Action Modal](assets/action-modal.png)
 
 ---
 
 ### Key Features
 
-* **100% Local & In-Memory Privacy:** Zero bank logins, zero database storage, and zero cloud API calls. Uploaded CSV files are parsed in memory and discarded immediately.
-* **Multi-Statement Analysis & Deduplication:** Drop up to 36 CSV statements at once (up to 3 years of history). Automatically deduplicates overlapping transactions across different bank and credit card exports.
-* **Stealth Price Hike Detection:** Identifies recurring charges that quietly increased over time, pinpointing the exact billing date the hike occurred and calculating the annualized extra cost.
-* **Hybrid Precision Engine:** Combines deterministic Python math for accurate monthly/annual normalization (including bi-weekly and annual billing cycles) with local Llama 3.1 inference for merchant classification and brand cleanup.
-* **One-Click AI Action Drafts:** Generates ready-to-send cancellation or rate-negotiation emails tailored with your exact billing amounts and price-hike dates.
-
----
-
-### Tech Stack
-
-* **Backend:** Python, FastAPI, Uvicorn
-* **Frontend:** HTML5, Tailwind CSS, Vanilla JavaScript (Liquid-Glass UI)
-* **Local AI Runtime:** LM Studio (`meta-llama-3.1-8b-instruct` via OpenAI-compatible local endpoint)
+* **100% Offline & In-Memory Privacy:** Runs directly from `index.html` in any modern browser with zero backend, zero external CDNs or fonts, and zero automatic network calls. All CSV parsing happens strictly in browser memory.
+* **Multi-Statement Upload & Deduplication:** Upload up to **36 CSV files** at once (3 years of statements) with cumulative drag-and-drop and per-file chip removal. Supports headered and **headerless bank CSVs** (e.g., TD/CIBC `date, description, debit, credit, balance`), 6 common bank date formats, automatic expense vs. refund/credit filtering, and cross-file deduplication.
+* **Smart Price-Hike Detection:** Clusters separate price tiers under umbrella billing descriptors (`APPLE.COM/BILL`, `GOOGLE *SERVICES`, `AMZN`), detects true recurring cadences (`Weekly`, `Bi-weekly`, `Monthly`, `Quarterly`, `Annual`), filters out minor FX/tax jitter (`< $0.50` and `< 2%`), and ignores temporary discount rebounds (`$20 → $10 → $20`).
+* **Interactive Dashboard:** Inspect any subscription's full chronological **Charge History** timeline with highlighted hike rows and raw statement metadata, filter by **Price Hikes**, sort by **Hikes First** or **Highest Cost**, and one-click **Ignore / Restore** false positives with instant metric recalculation.
+* **Category-Aware Actions:** Self-serve subscriptions (Netflix, Spotify, Apple, YouTube, ChatGPT, etc.) link straight to their official billing page with concise cancellation steps, while negotiable bills (telecoms, gyms, insurance, news, and custom bills) provide ready-to-send **Negotiate / Cancel** email drafts and **Live Chat Scripts** pre-filled with your exact amounts and hike dates.
 
 ---
 
 ### Quickstart
 
-#### 1. Start Your Local LLM
-1. Open **LM Studio** and load **`meta-llama-3.1-8b-instruct`** (or another Llama 3.1 Instruct GGUF model).
-2. Navigate to the **Local Server** tab and click **Start Server** (default port `1234`).
+1. Clone or download the repository:
+   ```bash
+   git clone https://github.com/jae-notes/trace-saas.git
+   cd trace-saas
+   ```
+2. Open **`index.html`** directly in your browser (double-click it, or drag it into a browser tab).
+3. Drag & drop one or more bank or credit card `.csv` exports and click **Analyze**.
 
-#### 2. Clone & Install Dependencies
-```bash
-git clone [https://github.com/YOUR_USERNAME/trace-saas.git](https://github.com/YOUR_USERNAME/trace-saas.git)
-cd trace-saas
+---
 
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+### Project Structure
+
+```text
+trace-saas/
+├── index.html              # Entry point — open directly in your browser
+├── styles.css              # Self-contained offline liquid-glass stylesheet
+├── assets/
+│   ├── dashboard-preview.png
+│   └── action-modal.png
+└── js/
+    ├── csv-parser.js       # RFC-4180 CSV parser, date normalizer & refund filter
+    ├── classifier.js       # Merchant normalizer, brand cleaner & action metadata
+    ├── analyzer.js         # Deduplication, umbrella clustering, cadence & hike engine
+    ├── email-templates.js  # Local email draft & live-chat script templates
+    └── app.js              # Safe DOM rendering, file chips, timeline & modal UI
 ```
-
-#### 3. Run TRACE
-```bash
-uvicorn main:app --reload
-```
-Open **`http://127.0.0.1:8000`** in your browser and drag & drop your bank statement `.CSV` files.
 
 ---
 
 ### License
 
-MIT License. Free to use, modify, and self-host.
+MIT License — free to use, modify, and self-host.

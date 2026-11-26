@@ -1,16 +1,16 @@
-# Virtual Environment
-.venv/
-venv/
-env/
-
-# Python Cache
-__pycache__/
-*.py[cod]
-*$py.class
-
 # macOS System Files
 .DS_Store
+._*
+.AppleDouble
 
-# Privacy Guard: Never upload personal bank statement CSVs
+# Editor & IDE
+.vscode/
+.idea/
+
+# Logs & Dependencies
+*.log
+node_modules/
+
+# Privacy Guard: Never commit personal bank statement CSVs
 *.csv
 .env
